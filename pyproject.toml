@@ -1,0 +1,148 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assumption-os"
+version = "0.1.0"
+description = "AI-Powered Software Assumption Discovery and Verification"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "Sharique Faizi", email = "sharique.faizi@example.com" }
+]
+keywords = [
+    "ai",
+    "software-analysis",
+    "assumptions",
+    "verification",
+    "static-analysis",
+    "ast",
+    "program-analysis"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "sqlalchemy>=2.0.25",
+    "asyncpg>=0.29.0",
+    "alembic>=1.13.0",
+    "psycopg2-binary>=2.9.9",
+    "httpx>=0.26.0",
+    "openai>=1.10.0",
+    "anthropic>=0.18.0",
+    "tree-sitter>=0.21.0",
+    "tree-sitter-java>=0.21.0",
+    "tree-sitter-python>=0.21.0",
+    "gitpython>=3.1.41",
+    "networkx>=3.2.1",
+    "pyyaml>=6.0.1",
+    "jinja2>=3.1.3",
+    "structlog>=24.1.0",
+    "opentelemetry-api>=1.22.0",
+    "opentelemetry-sdk>=1.22.0",
+    "opentelemetry-instrumentation-fastapi>=0.43b0",
+    "opentelemetry-exporter-otlp>=1.22.0",
+    "prometheus-client>=0.19.0",
+    "redis>=5.0.1",
+    "celery>=5.3.6",
+    "python-multipart>=0.0.6",
+    "tenacity>=8.2.3",
+    "aiofiles>=23.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "testcontainers>=3.7.1",
+    "ruff>=0.1.14",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+    "faker>=22.5.0",
+    "respx>=0.20.2",
+    "httpx>=0.26.0",
+]
+
+[project.scripts]
+assumption-os = "apps.api.main:run"
+
+[project.urls]
+Homepage = "https://github.com/shariquefaizi94-beep/assumption-os"
+Documentation = "https://github.com/shariquefaizi94-beep/assumption-os#readme"
+Repository = "https://github.com/shariquefaizi94-beep/assumption-os"
+Issues = "https://github.com/shariquefaizi94-beep/assumption-os/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "apps"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes
+    "I",      # isort
+    "C4",     # flake8-comprehensions
+    "B",      # flake8-bugbear
+    "UP",     # pyupgrade
+    "ARG",    # flake8-unused-arguments
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # do not perform function calls in argument defaults
+    "C901",   # too complex
+    "ARG001", # unused function argument
+]
+
+[tool.ruff.isort]
+known-first-party = ["src", "apps"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src", "apps"]
+branch = true
+omit = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]

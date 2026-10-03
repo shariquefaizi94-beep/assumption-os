@@ -1,0 +1,197 @@
+# AssumptionOS
+
+**AI-Powered Software Assumption Discovery and Verification**
+
+> Core principle: **AI may propose, evidence must prove.**
+
+AssumptionOS discovers implicit assumptions in your codebase—Kafka ordering, idempotency, transaction boundaries—and converts them into testable invariants that are verified deterministically.
+
+## 🎯 The Problem
+
+Software systems are built on assumptions that are rarely documented:
+- "Events for the same order arrive in order" (Kafka partitioning)
+- "Payment processing is idempotent" (unique constraints)
+- "This operation is atomic" (transaction boundaries)
+
+When these assumptions are violated, bugs emerge. AssumptionOS makes these assumptions explicit and verifiable.
+
+## ✨ Key Features
+
+- **Evidence-Based Discovery**: Extract facts from code, config, SQL schemas, and git history
+- **AI-Powered Analysis**: Use LLMs to propose assumptions based on evidence
+- **Deterministic Verification**: Prove invariants through static analysis, schema inspection, and tests
+- **PR Impact Analysis**: Understand which assumptions are affected by code changes
+- **Zero Trust AI**: AI never marks assumptions as verified—only the verification engine can
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         AssumptionOS                            │
+├─────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐             │
+│  │  Ingestion  │→ │   Parsers   │→ │  Evidence   │             │
+│  │  Service    │  │ Java/SQL/   │  │   Store     │             │
+│  └─────────────┘  │   Config    │  └─────────────┘             │
+│                   └─────────────┘         ↓                     │
+│  ┌─────────────────────────────────────────────────────────────┤
+│  │                   Knowledge Graph                           │
+│  │  Components ←→ Evidence ←→ Assumptions ←→ Invariants        │
+│  └─────────────────────────────────────────────────────────────┤
+│         ↓                    ↓                    ↓             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐             │
+│  │     AI      │  │  Evidence   │  │ Verification│             │
+│  │  Discovery  │  │  Validator  │  │   Engine    │             │
+│  │   Agent     │  │             │  │             │             │
+│  └─────────────┘  └─────────────┘  └─────────────┘             │
+│         ↓                                   ↓                   │
+│  ┌─────────────┐                    ┌─────────────┐             │
+│  │  Invariant  │                    │     PR      │             │
+│  │  Compiler   │                    │   Impact    │             │
+│  └─────────────┘                    └─────────────┘             │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/assumption-os.git
+cd assumption-os
+
+# Install dependencies
+pip install -e ".[dev]"
+
+# Or with poetry
+poetry install
+```
+
+### Running the API
+
+```bash
+# Start with Docker
+make docker-up
+
+# Or run directly
+uvicorn apps.api.main:app --reload
+```
+
+### Analyze a Repository
+
+```bash
+# Start analysis
+curl -X POST http://localhost:8000/api/v1/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"repository_path": "./examples/sample-system"}'
+
+# Response: {"analysis_id": "...", "status": "pending", ...}
+
+# Check status
+curl http://localhost:8000/api/v1/analyze/{analysis_id}
+```
+
+### Discover Assumptions (requires LLM API key)
+
+```bash
+export OPENAI_API_KEY=your-key
+
+curl -X POST http://localhost:8000/api/v1/assumptions/discover \
+  -H "Content-Type: application/json" \
+  -d '{"analysis_id": "...", "context": "Spring Boot payment system"}'
+```
+
+### Verify Invariants
+
+```bash
+curl -X POST http://localhost:8000/api/v1/verify \
+  -H "Content-Type: application/json" \
+  -d '{"analysis_id": "..."}'
+```
+
+## 📊 Assumption Categories
+
+| Category | Description | Example |
+|----------|-------------|---------|
+| `idempotency` | Operations safe to retry | UNIQUE constraint prevents duplicates |
+| `ordering` | Event/message ordering | Kafka partition key ensures order |
+| `transactional_integrity` | Atomic operations | @Transactional boundary |
+| `data_consistency` | Data constraints | Foreign key relationships |
+| `concurrency` | Thread safety | @Version optimistic locking |
+| `retry_safety` | Retry behavior | Retryable operations |
+| `messaging` | Message delivery | At-least-once semantics |
+
+## 🔍 Verification Strategies
+
+- **Static Analysis**: Pattern matching, annotation checking
+- **SQL Constraints**: Schema inspection for UNIQUE, FK, CHECK
+- **Config Checks**: Validate configuration values
+- **Runtime Tests**: Testcontainers-based verification
+- **Architecture Checks**: Dependency and layer validation
+
+## 📁 Project Structure
+
+```
+assumption-os/
+├── apps/api/              # FastAPI REST service
+├── src/
+│   ├── agents/            # AI discovery agent
+│   ├── architecture/      # Component extraction
+│   ├── assumptions/       # Validation
+│   ├── domain/            # Core models
+│   ├── evidence/          # Evidence storage
+│   ├── git_analysis/      # Git history analysis
+│   ├── graph/             # Knowledge graph
+│   ├── ingestion/         # Repository scanning
+│   ├── invariants/        # Invariant compilation
+│   ├── llm/               # LLM providers
+│   ├── parsers/           # Java/SQL/Config parsing
+│   ├── pr_analysis/       # PR impact analysis
+│   └── verification/      # Verification engine
+├── evaluation/            # Evaluation framework
+├── examples/sample-system # Sample repository
+├── tests/                 # Test suite
+└── docs/                  # Documentation
+```
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+make test
+
+# Run with coverage
+make test-cov
+
+# Run specific tests
+pytest tests/test_evidence.py -v
+```
+
+## 📖 API Reference
+
+See [API Documentation](http://localhost:8000/docs) when running the service.
+
+### Key Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/v1/analyze` | POST | Start repository analysis |
+| `/api/v1/assumptions/discover` | POST | Discover assumptions via AI |
+| `/api/v1/verify` | POST | Verify invariants |
+| `/api/v1/pr/analyze` | POST | Analyze PR impact |
+
+## 🔒 Core Principles
+
+1. **Evidence-Based**: Every assumption must be grounded in code evidence
+2. **AI Proposes, Engine Verifies**: AI can suggest, but only verification engine can confirm
+3. **Deterministic Verification**: Proofs are repeatable and auditable
+4. **Source Traceability**: All evidence links back to file:line
+
+## 🤝 Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](docs/CONTRIBUTING.md) for guidelines.
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE)

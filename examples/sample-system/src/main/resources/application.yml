@@ -1,0 +1,65 @@
+# Sample System Configuration
+# ASSUMPTION: These configuration values are critical for system behavior
+
+spring:
+  application:
+    name: sample-system
+  
+  # Database configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sampledb
+    username: sample
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # JPA configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 50
+  
+  # Kafka configuration
+  # ASSUMPTION: Kafka is properly configured for at-least-once delivery
+  kafka:
+    bootstrap-servers: localhost:9092
+    
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all  # Wait for all replicas
+      retries: 3
+      properties:
+        enable.idempotence: true  # ASSUMPTION: Idempotent producer enabled
+        max.in.flight.requests.per.connection: 5
+    
+    consumer:
+      group-id: sample-system
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false  # ASSUMPTION: Manual commit after processing
+      properties:
+        spring.json.trusted.packages: com.example.*
+
+# Retry configuration
+# ASSUMPTION: Retries are safe due to idempotency
+retry:
+  max-attempts: 3
+  initial-interval: 100
+  multiplier: 2.0
+  max-interval: 5000
+
+# Timeout configuration
+http:
+  client:
+    connect-timeout: 5000
+    read-timeout: 30000

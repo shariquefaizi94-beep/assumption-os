@@ -76,6 +76,19 @@ Evidence flows down, AI proposals cross over, and proof flows up: the AI agent c
 
 </details>
 
+### The life of one assumption
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/assumption-lifecycle-dark.svg">
+    <img src="assets/diagrams/assumption-lifecycle-light.svg" alt="Lifecycle of one assumption: the AI can only create it as Proposed; the evidence validator moves it to Evidence mapped, or to Rejected when evidence does not back it; the verification engine then moves it to Verified when the compiled check passes, or to Violated when it fails." width="820">
+  </picture>
+</p>
+
+The AI can only ever create an assumption as **Proposed**. Weak evidence keeps it there, and an engine error leaves it unchanged; only a deterministic check can move it to Verified or Violated.
+
+<sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to the code that implements it in [`assets/diagrams/assumption-lifecycle.archify.json`](assets/diagrams/assumption-lifecycle.archify.json).</sub>
+
 ## 🚀 Quick Start
 
 ### Installation

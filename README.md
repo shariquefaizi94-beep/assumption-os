@@ -3,6 +3,7 @@
 **AI-Powered Software Assumption Discovery and Verification**
 
 [![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/assumption-os?style=social)](https://github.com/shariquefaizi94-beep/assumption-os/stargazers)
+[![Release](https://img.shields.io/github/v/release/shariquefaizi94-beep/assumption-os?logo=github)](https://github.com/shariquefaizi94-beep/assumption-os/releases/latest)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-059669)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-159579)](docs/CONTRIBUTING.md)
@@ -90,6 +91,12 @@ The AI can only ever create an assumption as **Proposed**. Weak evidence keeps i
 <sub>Made with [Archify](https://github.com/tt-a1i/archify); each step links to the code that implements it in [`assets/diagrams/assumption-lifecycle.archify.json`](assets/diagrams/assumption-lifecycle.archify.json).</sub>
 
 ## 🚀 Quick Start
+
+Run the API from the published container (then open http://localhost:8000/docs):
+
+```bash
+docker run --rm -p 8000:8000 ghcr.io/shariquefaizi94-beep/assumption-os
+```
 
 ### Installation
 

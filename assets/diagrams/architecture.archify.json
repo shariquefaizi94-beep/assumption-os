@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AssumptionOS — AI proposes, evidence proves",
+    "output": "assumptionos-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": { "url": "https://github.com/shariquefaizi94-beep/assumption-os", "provider": "github", "link_mode": "web", "revision": "23d889f7146c4e8a38b5e528f465b73e6a62d55f" }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "repo", "type": "external", "label": "Target repository", "sublabel": "code, config, SQL, git" },
+    { "id": "ingest", "type": "backend", "label": "Ingestion", "sublabel": "repository scan",
+      "sources": [{ "path": "src/ingestion/repository.py", "line": 191, "label": "RepositoryIngestion" }] },
+    { "id": "parsers", "type": "backend", "label": "Parsers", "sublabel": "Java · SQL · config · git",
+      "sources": [{ "path": "src/parsers/java/parser.py", "line": 48, "label": "JavaParser" }, { "path": "src/parsers/config/parser.py", "line": 113, "label": "ConfigParser" }, { "path": "src/git_analysis/analyzer.py", "line": 50, "label": "GitAnalyzer" }] },
+    { "id": "graph", "type": "database", "label": "Evidence graph", "sublabel": "facts with file:line",
+      "sources": [{ "path": "src/evidence/store.py", "line": 19, "label": "EvidenceStore" }, { "path": "src/evidence/graph.py", "line": 65, "label": "EvidenceGraph" }] },
+    { "id": "llm", "type": "cloud", "label": "LLM provider", "sublabel": "Anthropic · Ollama",
+      "sources": [{ "path": "src/llm/factory.py", "line": 11, "label": "create_llm_provider()" }] },
+    { "id": "agent", "type": "backend", "label": "AI discovery agent", "sublabel": "proposes assumptions", "tag": "status = PROPOSED",
+      "sources": [{ "path": "src/agents/discovery.py", "line": 34, "end_line": 70, "label": "discover_assumptions()" }] },
+    { "id": "validator", "type": "security", "label": "Evidence validator", "sublabel": "rejects ungrounded claims",
+      "sources": [{ "path": "src/assumptions/validator.py", "line": 127, "label": "EvidenceValidator" }] },
+    { "id": "compiler", "type": "backend", "label": "Invariant compiler", "sublabel": "checks and generated tests",
+      "sources": [{ "path": "src/invariants/compiler.py", "line": 67, "label": "InvariantCompiler" }] },
+    { "id": "verify", "type": "security", "label": "Verification engine", "sublabel": "deterministic proof", "tag": "only it marks VERIFIED",
+      "explanation": "The only component allowed to mark an invariant VERIFIED or VIOLATED. The AI agent can only propose.",
+      "sources": [{ "path": "src/verification/engine.py", "line": 37, "end_line": 61, "label": "VerificationEngine" }] },
+    { "id": "pr", "type": "frontend", "label": "PR impact + API", "sublabel": "FastAPI /api/v1",
+      "sources": [{ "path": "src/pr_analysis/analyzer.py", "line": 75, "label": "PRImpactAnalyzer" }, { "path": "apps/api/main.py", "label": "FastAPI app" }] }
+  ],
+  "connections": [
+    { "id": "r-i", "from": "repo", "to": "ingest", "label": "scan", "variant": "emphasis" },
+    { "id": "i-p", "from": "ingest", "to": "parsers", "label": "files", "variant": "emphasis" },
+    { "id": "p-g", "from": "parsers", "to": "graph", "label": "evidence", "variant": "emphasis" },
+    { "id": "g-a", "from": "graph", "to": "agent", "label": "evidence context" },
+    { "id": "a-llm", "from": "agent", "to": "llm", "label": "prompt", "variant": "dashed" },
+    { "id": "a-v", "from": "agent", "to": "validator", "label": "proposals", "variant": "emphasis" },
+    { "id": "v-c", "from": "validator", "to": "compiler", "label": "grounded assumptions", "variant": "emphasis" },
+    { "id": "c-ver", "from": "compiler", "to": "verify", "label": "invariants", "variant": "security" },
+    { "id": "ver-pr", "from": "verify", "to": "pr", "label": "verified / violated", "variant": "emphasis" }
+  ]
+}

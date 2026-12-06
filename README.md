@@ -2,9 +2,17 @@
 
 **AI-Powered Software Assumption Discovery and Verification**
 
+[![Stars](https://img.shields.io/github/stars/shariquefaizi94-beep/assumption-os?style=social)](https://github.com/shariquefaizi94-beep/assumption-os/stargazers)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-059669)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-159579)](docs/CONTRIBUTING.md)
+
 > Core principle: **AI may propose, evidence must prove.**
 
 AssumptionOS discovers implicit assumptions in your codebase—Kafka ordering, idempotency, transaction boundaries—and converts them into testable invariants that are verified deterministically.
+
+> [!TIP]
+> If AssumptionOS is useful or interesting to you, **[give it a ⭐](https://github.com/shariquefaizi94-beep/assumption-os/stargazers)** — it helps other engineers find it.
 
 ## 🎯 The Problem
 
@@ -24,6 +32,20 @@ When these assumptions are violated, bugs emerge. AssumptionOS makes these assum
 - **Zero Trust AI**: AI never marks assumptions as verified—only the verification engine can
 
 ## 🏗️ Architecture
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/architecture-dark.svg">
+    <img src="assets/diagrams/architecture-light.svg" alt="AssumptionOS architecture: the target repository is scanned by ingestion, parsed for Java, SQL, config and git evidence and stored in an evidence graph; the AI discovery agent uses that evidence and an LLM provider to propose assumptions; the evidence validator rejects ungrounded claims; the invariant compiler turns grounded assumptions into checks; only the verification engine marks invariants verified or violated, feeding PR impact analysis and the API" width="740">
+  </picture>
+</p>
+
+Evidence flows down, AI proposals cross over, and proof flows up: the AI agent can only **propose**; only the deterministic verification engine can mark an invariant **VERIFIED** or **VIOLATED**.
+
+<sub>Diagram made with [Archify](https://github.com/tt-a1i/archify); every component is traced to the source lines that implement it in [`assets/diagrams/architecture.archify.json`](assets/diagrams/architecture.archify.json).</sub>
+
+<details>
+<summary>Text version</summary>
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -51,6 +73,8 @@ When these assumptions are violated, bugs emerge. AssumptionOS makes these assum
 │  └─────────────┘                    └─────────────┘             │
 └─────────────────────────────────────────────────────────────────┘
 ```
+
+</details>
 
 ## 🚀 Quick Start
 
